@@ -1,0 +1,171 @@
+:root{ --pink:#e88fa4; --red:#c8334a; --ink:#2a1a1f; --paper:#f1dcd8; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#05000a;font-family:"Baloo 2","Arial Black",sans-serif}
+
+/* nền (đổi màu theo cảnh) */
+#bg{position:fixed;inset:0;background:#07000c;transition:background 1.5s}
+#bg.purple{background:
+    radial-gradient(60% 60% at 25% 20%,#4b1fa8 0%,transparent 70%),
+    radial-gradient(70% 70% at 80% 90%,#7a1e7a 0%,transparent 70%),
+    #1a0a45}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#rain{transition:opacity 1.6s}
+#fx{pointer-events:none}
+
+/* Cảnh 2: trang hồng */
+#s2{position:fixed;inset:0;opacity:0;visibility:hidden;clip-path:circle(0% at 50% 50%);
+    background-color:var(--paper);
+    background-image:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px);
+    background-size:34px 34px}
+#s2.show{visibility:visible;opacity:1;clip-path:circle(150% at 50% 50%);transition:clip-path 1.4s cubic-bezier(.6,0,.2,1)}
+#s2.fade{opacity:0;visibility:visible;clip-path:circle(150% at 50% 50%);transition:opacity 1.6s}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center}
+
+.abs{position:absolute}
+
+/* cờ */
+.bunting{top:0;transform-origin:top;opacity:0}
+.go .bunting{animation:drop .9s .2s cubic-bezier(.2,1.4,.4,1) forwards}
+#bL{left:0} #bR{right:0}
+@keyframes drop{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+.bunting{filter:drop-shadow(0 6px 0 rgba(42,26,31,.18))}
+.bunting .flag{transform-box:fill-box;transform-origin:50% 0;animation:flagSwing 3.2s ease-in-out infinite}
+@keyframes flagSwing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+/* chữ Happy Birthday */
+.word{font-family:"Lilita One","Arial Black",sans-serif;line-height:1;white-space:nowrap;
+      -webkit-text-stroke:10px var(--ink);paint-order:stroke fill;letter-spacing:2px}
+.word{filter:drop-shadow(6px 8px 0 rgba(42,26,31,.9))}
+.word span{display:inline-block;position:relative;opacity:0;transform-origin:50% 100%;transform:translateY(-170px) rotate(var(--r)) scale(.6,1.35)}
+.go .word span{animation:letterIn .85s var(--d) cubic-bezier(.3,.7,.4,1) forwards,wave 2.8s calc(var(--d) + 1.6s) ease-in-out infinite}
+@keyframes letterIn{
+  0%{opacity:0;transform:translateY(-170px) rotate(var(--r)) scale(.6,1.35)}
+  18%{opacity:1}
+  55%{opacity:1;transform:translateY(0) rotate(0) scale(1.22,.74)}
+  72%{opacity:1;transform:translateY(-18px) rotate(calc(var(--r) * -.4)) scale(.94,1.08)}
+  88%{opacity:1;transform:translateY(0) scale(1.04,.96)}
+  100%{opacity:1;transform:none}
+}
+@keyframes wave{0%,60%,100%{transform:none}30%{transform:translateY(-9px) rotate(-2deg)}}
+/* confetti nổ ra khi chữ chạm đất */
+.word .cf{position:absolute;left:50%;bottom:20%;width:12px;height:12px;border-radius:3px;background:var(--c);
+          border:3px solid var(--ink);opacity:0;pointer-events:none}
+.go .word .cf{animation:burst .9s var(--cd) ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:translate(0,0) scale(.4) rotate(0)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(260deg)}}
+#happy{left:190px;top:215px;font-size:150px;color:#fff}
+#birth{left:120px;top:365px;font-size:165px;color:var(--red)}
+
+/* nón */
+#hat{left:548px;top:132px;width:140px;opacity:0;transform-origin:20% 100%;transform:translate(0,-150px) rotate(-40deg) scale(.5)}
+.go #hat{animation:hat .9s 2.7s cubic-bezier(.3,.7,.4,1) forwards,hatWiggle 3.2s 3.8s ease-in-out infinite}
+@keyframes hat{
+  0%{opacity:0;transform:translate(0,-150px) rotate(-40deg) scale(.5)}
+  20%{opacity:1}
+  60%{opacity:1;transform:translate(0,8px) rotate(20deg) scale(1.08,.92)}
+  80%{opacity:1;transform:translate(0,-5px) rotate(9deg) scale(.98,1.03)}
+  100%{opacity:1;transform:rotate(12deg) scale(1)}
+}
+@keyframes hatWiggle{0%,100%{transform:rotate(12deg)}50%{transform:rotate(7deg) translateY(-3px)}}
+#hat .pom{transform-box:fill-box;transform-origin:50% 50%;animation:pomPulse 1.6s ease-in-out infinite}
+@keyframes pomPulse{50%{transform:scale(1.08)}}
+#hat .twk{transform-box:fill-box;transform-origin:50% 50%;animation:twinkle 1.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.5) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(40deg);opacity:1}}
+
+/* nhãn ngày */
+#pill{left:190px;top:600px;width:330px;height:52px;border-radius:30px;background:var(--red);border:4px solid var(--ink);
+      color:#fff;font:italic 800 26px/44px "Baloo 2",sans-serif;text-align:center;opacity:0;letter-spacing:1px}
+.go #pill{animation:rise .6s 3.2s ease-out forwards}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ảnh + nhãn tên */
+#photoWrap{left:1030px;top:215px;width:430px;height:430px;opacity:0;transform:scale(.2)}
+.go #photoWrap{animation:zoom .8s 3.6s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes zoom{to{opacity:1;transform:none}}
+#photoWrap .ring{position:absolute;inset:0;border-radius:50%;border:7px solid var(--ink);overflow:hidden;background:#f6c9cf}
+#photoWrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#photoWrap svg.ph{position:absolute;inset:0}
+#name{left:1085px;top:625px;width:320px;height:50px;border-radius:26px;background:var(--red);border:4px solid var(--ink);
+      color:#fff;font:italic 800 26px/42px "Baloo 2",sans-serif;text-align:center;opacity:0}
+.go #name{animation:rise .6s 4.4s ease-out forwards}
+
+/* bóng bay */
+.balloon{opacity:0}
+#b1{left:940px;top:150px;width:150px}
+#b2{left:1420px;top:470px;width:130px}
+.go .balloon{animation:float 1.2s 4.0s ease-out forwards,sway 4s 5.2s ease-in-out infinite}
+.go #b2{animation-delay:4.3s,5.5s}
+@keyframes float{from{opacity:0;transform:translateY(160px)}to{opacity:1;transform:none}}
+@keyframes sway{50%{transform:translateY(-14px) rotate(2deg)}}
+
+/* đồ trang trí */
+#smile{left:720px;top:700px;width:96px;opacity:0;cursor:pointer}
+.go #smile{animation:zoom .6s 4.8s cubic-bezier(.2,1.6,.4,1) forwards,bob 1.8s 5.6s ease-in-out infinite}
+#smile:hover{filter:drop-shadow(0 0 10px rgba(200,51,74,.6))}
+@keyframes bob{50%{transform:translateY(-10px) scale(1.06)}}
+#clock{left:1480px;top:180px;width:84px;opacity:0}
+.go #clock{animation:zoom .6s 5s cubic-bezier(.2,1.6,.4,1) forwards}
+.spark{opacity:0;font-size:30px;color:var(--ink)}
+.go .spark{animation:tw 2.4s var(--d) ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.1) rotate(30deg)}}
+
+/* màn hình bắt đầu */
+#start{position:fixed;inset:0;display:grid;place-items:center;background:#07000c;color:var(--pink);cursor:pointer;z-index:9;
+       font:800 28px "Baloo 2",sans-serif;letter-spacing:.1em;text-align:center}
+/* màn hình nhập mã */
+.lock{display:flex;gap:56px;align-items:center;justify-content:center;padding:32px;max-width:94vw}
+.lock-photo{position:relative;width:min(260px,34vw);aspect-ratio:1;border-radius:50%;border:6px solid var(--pink);
+            overflow:hidden;background:#f6c9cf;flex:none;box-shadow:0 0 50px rgba(232,143,164,.35)}
+.lock-photo svg,.lock-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lock-form{text-align:center}
+.lock-form h2{font:800 26px "Baloo 2",sans-serif;letter-spacing:.04em;margin-bottom:18px}
+#pinDots{display:flex;gap:14px;justify-content:center;margin-bottom:20px}
+#pinDots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--pink);transition:background .15s}
+#pinDots i.on{background:var(--pink)}
+#keypad{display:grid;grid-template-columns:repeat(3,68px);gap:12px;justify-content:center}
+#keypad button{height:58px;border-radius:18px;background:rgba(232,143,164,.12);border:1px solid rgba(232,143,164,.4);
+               color:#ffd3dd;font:800 22px "Baloo 2",sans-serif;cursor:pointer;transition:background .15s,transform .1s}
+#keypad button:hover{background:rgba(232,143,164,.28)}
+#keypad button:active{transform:scale(.93)}
+#pinMsg{margin-top:16px;min-height:20px;font-size:14px;opacity:.8;letter-spacing:.03em}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@media (max-width:700px){.lock{flex-direction:column;gap:24px}}
+/* lời nhắc bấm vào mặt cười */
+#smileHint{left:690px;top:655px;opacity:0;font:800 22px "Baloo 2",sans-serif;color:var(--red);white-space:nowrap;pointer-events:none}
+.go #smileHint{animation:rise .6s 6s ease-out forwards}
+#smileHint.gone{display:none}
+
+/* bức thư */
+#letter{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(10,0,16,.72);
+        backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#letter.show{opacity:1;visibility:visible}
+.env{position:absolute;width:min(420px,80vw);aspect-ratio:3/2;cursor:pointer;perspective:900px;
+     transform:scale(.6);transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .6s}
+#letter.show .env{transform:none}
+.env>div{position:absolute;inset:0}
+.env .back{background:#d9748c;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.env .pL{background:#e88fa4;clip-path:polygon(0 0,52% 56%,0 100%)}
+.env .pR{background:#ee9bb0;clip-path:polygon(100% 0,48% 56%,100% 100%)}
+.env .pB{background:#dc7a92;clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.env .flap{bottom:auto;height:58%;background:#f4aebf;clip-path:polygon(0 0,100% 0,50% 100%);
+           transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;font-size:34px;color:var(--red);transition:opacity .3s}
+.env.open .seal{opacity:0}
+.env .envHint{position:absolute;left:0;right:0;top:calc(100% + 18px);text-align:center;color:#ffd3dd;font:800 18px "Baloo 2",sans-serif;letter-spacing:.05em;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+#letter.read .env{opacity:0;transform:scale(.8) translateY(40px);pointer-events:none}
+
+.paper{position:relative;width:min(560px,90vw);max-height:86vh;overflow:auto;padding:40px 46px 36px;border-radius:8px;
+       background:#fff8f2 repeating-linear-gradient(transparent 0 39px,rgba(200,51,74,.16) 39px 40px);
+       box-shadow:0 30px 80px rgba(0,0,0,.55);color:#4a2a33;
+       font:600 26px/40px "Dancing Script","Segoe Script","Brush Script MT",cursive;
+       opacity:0;transform:scale(.8) rotate(-3deg);pointer-events:none;transition:opacity .6s .2s,transform .7s .2s cubic-bezier(.2,1.4,.4,1)}
+#letter.read .paper{opacity:1;transform:none;pointer-events:auto}
+.paper h3{font:inherit;font-size:30px;color:var(--red);margin-bottom:4px}
+.paper p{white-space:pre-line}
+#letterFrom{text-align:right;margin-top:8px;color:var(--red)}
+#letterClose{position:absolute;right:10px;top:6px;width:36px;height:36px;border:0;background:none;font-size:30px;line-height:36px;color:#a8506a;cursor:pointer}
+#letterClose:hover{color:var(--red)}

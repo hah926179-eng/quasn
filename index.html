@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Baloo+2:wght@800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="rain"></canvas>
+<canvas id="fx"></canvas>
+
+<!-- CẢNH 2 -->
+<div id="s2">
+  <div id="stage">
+    <svg id="bL" class="abs bunting" width="560" height="230" viewBox="0 0 560 230"></svg>
+    <svg id="bR" class="abs bunting" width="560" height="230" viewBox="0 0 560 230"></svg>
+
+    <div id="happy" class="abs word"></div>
+    <div id="birth" class="abs word"></div>
+
+    <svg id="hat" class="abs" viewBox="0 -16 140 178" overflow="visible">
+      <defs><clipPath id="hatClip"><path d="M17 146 L70 26 L123 146 Z"/></clipPath></defs>
+      <!-- dây ruy băng + tua -->
+      <path d="M70 22 C 88 -6, 112 6, 104 -10" fill="none" stroke="#2a1a1f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M70 22 C 88 -6, 112 6, 104 -10" fill="none" stroke="#e6657c" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M70 22 C 48 -4, 28 8, 36 -8" fill="none" stroke="#2a1a1f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M70 22 C 48 -4, 28 8, 36 -8" fill="none" stroke="#f1dcd8" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- thân nón -->
+      <path d="M17 146 L70 26 L123 146 Z" fill="#c8334a" stroke="#2a1a1f" stroke-width="7" stroke-linejoin="round"/>
+      <g clip-path="url(#hatClip)">
+        <g fill="#f1dcd8">
+          <polygon points="-10,120 150,60 150,84 -10,144"/>
+          <polygon points="-10,76 150,16 150,40 -10,100"/>
+          <polygon points="-10,164 150,104 150,128 -10,188"/>
+        </g>
+        <g fill="#e6657c"><circle cx="62" cy="76" r="4.5"/><circle cx="84" cy="100" r="4.5"/><circle cx="48" cy="112" r="4.5"/><circle cx="96" cy="128" r="4.5"/><circle cx="70" cy="50" r="3.5"/></g>
+        <path d="M70 26 L123 146 L88 146 Z" fill="#000" opacity=".14"/>
+        <path d="M66 36 L30 126" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+      </g>
+      <path d="M17 146 L70 26 L123 146 Z" fill="none" stroke="#2a1a1f" stroke-width="7" stroke-linejoin="round"/>
+      <!-- viền ren dưới -->
+      <path d="M128 141 v8 a7.25 7.25 0 0 1 -14.5 0 a7.25 7.25 0 0 1 -14.5 0 a7.25 7.25 0 0 1 -14.5 0 a7.25 7.25 0 0 1 -14.5 0 a7.25 7.25 0 0 1 -14.5 0 a7.25 7.25 0 0 1 -14.5 0 a7.25 7.25 0 0 1 -14.5 0 a7.25 7.25 0 0 1 -14.5 0 v-8 Z" fill="#f1dcd8" stroke="#2a1a1f" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="20.6" cy="149.5" r="2.6" fill="#c8334a"/><circle cx="35.1" cy="149.5" r="2.6" fill="#c8334a"/><circle cx="49.6" cy="149.5" r="2.6" fill="#c8334a"/><circle cx="64.1" cy="149.5" r="2.6" fill="#c8334a"/><circle cx="78.6" cy="149.5" r="2.6" fill="#c8334a"/><circle cx="93.1" cy="149.5" r="2.6" fill="#c8334a"/><circle cx="107.6" cy="149.5" r="2.6" fill="#c8334a"/><circle cx="122.1" cy="149.5" r="2.6" fill="#c8334a"/>
+      <!-- cục bông trên đỉnh -->
+      <g class="pom">
+        <circle cx="70" cy="22" r="14" fill="#2a1a1f"/><circle cx="58" cy="26" r="10" fill="#2a1a1f"/><circle cx="82" cy="26" r="10" fill="#2a1a1f"/>
+        <circle cx="70" cy="22" r="11.2" fill="#f6c9cf"/><circle cx="58.5" cy="26" r="7.6" fill="#f6c9cf"/><circle cx="81.5" cy="26" r="7.6" fill="#f6c9cf"/>
+        <circle cx="66" cy="18" r="3.6" fill="#fff" opacity=".8"/>
+      </g>
+      <path class="twk" d="M118 8 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd36b" stroke="#2a1a1f" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+
+    <div id="pill" class="abs">★ &nbsp;<span id="dateTxt">30.11.2007</span>&nbsp; ★</div>
+
+    <svg id="b1" class="abs balloon" viewBox="0 0 150 340"></svg>
+    <svg id="b2" class="abs balloon" viewBox="0 0 150 340"></svg>
+
+    <div id="photoWrap" class="abs">
+      <div class="ring">
+        <svg class="ph" viewBox="0 0 100 100"><rect width="100" height="100" fill="#f6c9cf"/><circle cx="50" cy="40" r="17" fill="#e8a3ae"/><path d="M14 100c0-26 16-38 36-38s36 12 36 38z" fill="#e8a3ae"/></svg>
+        <img id="photo" src="photo.jpg" alt="" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div id="name" class="abs">♥ &nbsp;<span id="nameTxt">Khánh Vy</span> 🌷&nbsp; ♥</div>
+
+    <svg id="smile" class="abs" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#2a1a1f" stroke-width="6"/><circle cx="35" cy="40" r="6" fill="#2a1a1f"/><circle cx="65" cy="40" r="6" fill="#2a1a1f"/><path d="M26 58q24 28 48 0" fill="none" stroke="#2a1a1f" stroke-width="6" stroke-linecap="round"/></svg>
+    <svg id="clock" class="abs" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#c8334a" stroke="#2a1a1f" stroke-width="6"/><circle cx="50" cy="50" r="33" fill="none" stroke="#f1dcd8" stroke-width="3" stroke-dasharray="2 7"/><path d="M50 60 38 49a8 8 0 0 1 12-10 8 8 0 0 1 12 10z" fill="#f1dcd8"/></svg>
+    <div id="smileHint" class="abs">Bấm vào mình nhé 💌</div>
+    <div class="abs spark" style="left:150px;top:250px;--d:0s">✦</div>
+    <div class="abs spark" style="left:690px;top:330px;--d:.5s">✸</div>
+    <div class="abs spark" style="left:930px;top:640px;--d:1s">✦</div>
+    <div class="abs spark" style="left:1550px;top:380px;--d:.3s">✸</div>
+    <div class="abs spark" style="left:640px;top:810px;--d:.8s">✦</div>
+    <div class="abs spark" style="left:1000px;top:130px;--d:1.4s">✦</div>
+  </div>
+</div>
+
+<div id="start">
+  <div class="lock">
+    <div class="lock-photo">
+      <svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#f6c9cf"/><circle cx="50" cy="40" r="17" fill="#e8a3ae"/><path d="M14 100c0-26 16-38 36-38s36 12 36 38z" fill="#e8a3ae"/></svg>
+      <img id="lockPhoto" alt="">
+    </div>
+    <div class="lock-form">
+      <h2>Nhập mã để mở quà 🎁</h2>
+      <div id="pinDots"></div>
+      <div id="keypad"></div>
+      <p id="pinMsg"></p>
+    </div>
+  </div>
+</div>
+<!-- BỨC THƯ -->
+<div id="letter">
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="pL"></div><div class="pR"></div><div class="pB"></div>
+    <div class="flap"></div>
+    <div class="seal">♥</div>
+    <p class="envHint">Chạm để mở thư</p>
+  </div>
+  <div class="paper">
+    <button id="letterClose" aria-label="Đóng">×</button>
+    <h3 id="letterTo"></h3>
+    <p id="letterBody"></p>
+    <p id="letterFrom"></p>
+  </div>
+</div>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
