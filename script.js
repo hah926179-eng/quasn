@@ -12,7 +12,7 @@ const CONFIG = {
     stayOnFinal: true,       // true = dừng ở trang hồng cuối (để bấm mặt cười mở thư), false = lặp lại từ đầu
   letter: {
     to:   "Gửi {name},",   // {name} tự thay bằng nameCard
-    text: "Chúc mừng sinh nhật nhé!\nTuổi mới thật nhiều niềm vui, sức khỏe,\nmọi dự định đều thành công,\nTrung bình học kì 3.6+ 🎂",
+    text: "Chúc mừng sinh nhật nhé!\nTuổi mới thật nhiều niềm vui, sức khỏe,\nmọi dự định đều thành công,\nTrung bình học kì luôn trên 3.6 <3 🎂",
     from: "— Người lạ"
   },
     rainDensity: 5,          // số luồng chữ rơi trên mỗi cột (1 = thưa, 3-4 = dày)
